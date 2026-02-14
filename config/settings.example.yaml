@@ -1,0 +1,63 @@
+# ============================================================
+# OpenClaw + 禅道集成系统 配置文件
+# ============================================================
+# 复制此文件为 settings.yaml 并填入实际值
+# cp config/settings.example.yaml config/settings.yaml
+
+zentao:
+  server_url: "https://your-zentao-server.com"
+  api_version: "v2"
+  timeout: 30
+  retry:
+    max_attempts: 3
+    backoff_factor: 0.5
+
+authentication:
+  method: "token"
+  account: "${ZENTAO_ACCOUNT}"
+  password: "${ZENTAO_PASSWORD}"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/zentao_integration.log"
+
+# ------------------------------------------------------------
+# Agent 配置
+# ------------------------------------------------------------
+# 每个 Agent 使用独立的禅道账号，确保操作可追溯
+# 需要在禅道中创建对应的用户账号
+# ------------------------------------------------------------
+agents:
+  default_timeout: 300
+  max_concurrent_tasks: 5
+  credentials:
+    project_manager:
+      account: "your_pm_account"
+      password: "your_pm_password"
+    product_manager:
+      account: "your_product_manager_account"
+      password: "your_product_manager_password"
+    frontend_engineer:
+      account: "your_frontend_account"
+      password: "your_frontend_password"
+    backend_engineer:
+      account: "your_backend_account"
+      password: "your_backend_password"
+    ui_designer:
+      account: "your_designer_account"
+      password: "your_designer_password"
+    test_engineer:
+      account: "your_qa_account"
+      password: "your_qa_password"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: true
+  workers: 4
+
+celery:
+  broker_url: "redis://localhost:6379/0"
+  result_backend: "redis://localhost:6379/0"
+  worker_concurrency: 4

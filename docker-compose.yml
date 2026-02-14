@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: zentao_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: zentao_api
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - ZENTAO_ACCOUNT=${ZENTAO_ACCOUNT}
+      - ZENTAO_PASSWORD=${ZENTAO_PASSWORD}
+      - ZENTAO_SERVER_URL=${ZENTAO_SERVER_URL}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    volumes:
+      - ./config:/app/config
+      - ./logs:/app/logs
+    depends_on:
+      redis:
+        condition: service_healthy
+    command: uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: zentao_worker
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - ZENTAO_ACCOUNT=${ZENTAO_ACCOUNT}
+      - ZENTAO_PASSWORD=${ZENTAO_PASSWORD}
+      - ZENTAO_SERVER_URL=${ZENTAO_SERVER_URL}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    volumes:
+      - ./config:/app/config
+      - ./logs:/app/logs
+    depends_on:
+      redis:
+        condition: service_healthy
+    command: celery -A src.tasks.celery_app worker --loglevel=info --concurrency=4
+
+volumes:
+  redis_data:

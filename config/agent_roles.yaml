@@ -1,0 +1,102 @@
+# Agent角色配置
+
+agents:
+  project_manager:
+    class: "ProjectManagerAgent"
+    name: "项目经理"
+    description: "负责项目规划、进度监控、资源分配"
+    capabilities:
+      - project_management
+      - team_coordination
+      - progress_tracking
+      - execution_management
+    permissions:
+      - project:create
+      - project:update
+      - project:read
+      - execution:create
+      - execution:update
+      - task:assign
+      - task:read
+
+  product_manager:
+    class: "ProductManagerAgent"
+    name: "产品经理"
+    description: "负责产品规划、需求管理、产品计划"
+    capabilities:
+      - product_planning
+      - requirement_management
+      - backlog_management
+      - roadmap_management
+    permissions:
+      - product:create
+      - product:update
+      - product:read
+      - story:create
+      - story:update
+      - plan:create
+      - plan:update
+
+  frontend_engineer:
+    class: "FrontendEngineerAgent"
+    name: "前端工程师"
+    description: "负责前端开发、UI实现、前端Bug修复"
+    capabilities:
+      - frontend_development
+      - ui_implementation
+      - bug_fixing
+      - progress_reporting
+    permissions:
+      - task:update
+      - task:read
+      - bug:create
+      - bug:resolve
+      - effort:report
+
+  backend_engineer:
+    class: "BackendEngineerAgent"
+    name: "后端工程师"
+    description: "负责后端开发、API开发、后端Bug修复"
+    capabilities:
+      - backend_development
+      - api_development
+      - bug_fixing
+      - progress_reporting
+    permissions:
+      - task:update
+      - task:read
+      - bug:create
+      - bug:resolve
+      - effort:report
+
+  ui_designer:
+    class: "UIDesignerAgent"
+    name: "UI设计师"
+    description: "负责UI设计、设计评审、设计规范管理"
+    capabilities:
+      - ui_design
+      - design_review
+      - asset_management
+      - design_specification
+    permissions:
+      - task:create
+      - task:update
+      - doc:upload
+      - story:link
+
+  test_engineer:
+    class: "TestEngineerAgent"
+    name: "测试工程师"
+    description: "负责测试执行、Bug提交、质量保障"
+    capabilities:
+      - test_execution
+      - bug_tracking
+      - test_case_management
+      - quality_reporting
+    permissions:
+      - bug:create
+      - bug:verify
+      - bug:resolve
+      - testtask:create
+      - testcase:create
+      - testcase:execute

@@ -1,0 +1,23 @@
+# OpenClaw + 禅道集成系统依赖清单
+
+# Web框架
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.6
+
+# 任务队列
+celery[redis]>=5.3.0
+redis>=5.0.0
+
+# HTTP请求
+requests>=2.31.0
+httpx>=0.26.0
+
+# 配置和数据处理
+pyyaml>=6.0
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+
+# 工具
+tenacity>=8.2.0
+loguru>=0.7.0

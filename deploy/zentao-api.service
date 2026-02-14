@@ -1,0 +1,22 @@
+[Unit]
+Description=Zentao Integration API
+After=network.target redis.service
+Wants=redis.service
+
+[Service]
+Type=simple
+# 使用 root 用户（确保用户存在）
+User=root
+Group=root
+WorkingDirectory=/service/openclaw-zentao
+Environment="PATH=/service/openclaw-zentao/venv/bin:/usr/local/bin:/usr/bin:/bin"
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/service/openclaw-zentao/venv/bin/gunicorn src.asgi:app --workers 4 --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=zentao-api
+
+[Install]
+WantedBy=multi-user.target
